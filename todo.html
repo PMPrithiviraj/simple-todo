@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To Do List</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; }
+        .todo-container { max-width: 500px; margin-top: 50px; }
+    </style>
+</head>
+
+<body>
+    <div class="container todo-container shadow-sm p-4 bg-white rounded">
+        <h1 class="text-center mb-4">To Do List</h1>
+        
+        <div class="input-group mb-3">
+            <input type="text" id="inptxt" class="form-control" placeholder="Enter a task..." aria-label="Task">
+            <button class="btn btn-primary" onclick="addTask()">Add Task</button>
+        </div>
+
+        <ul id="ullist" class="list-group">
+            <!-- Tasks will appear here -->
+        </ul>
+    </div>
+    <script>
+        function addTask() {
+            const inputField = document.getElementById("inptxt");
+            const inputVal = inputField.value.trim();
+
+            if (inputVal === "") {
+                alert("Kindly enter some words in the text box!");
+                return;
+            }
+            const ul = document.getElementById("ullist");
+            const li = document.createElement("li");
+            const  deletebtn = document.createElement("button");
+            // Configure delete button
+            deletebtn.className = "btn btn-danger btn-sm";
+            deletebtn.textContent = "X";
+            deletebtn.onclick = function() {
+                ul.removeChild(li);
+            };
+            // Apply Bootstrap list classes
+            li.className = "list-group-item d-flex justify-content-between align-items-center";
+            li.textContent = inputVal;
+            ul.appendChild(li);
+            li.appendChild(deletebtn);
+            // Clear input and refocus
+            inputField.value = "";
+            inputField.focus();
+        }
+        // Allow "Enter" key to add task
+        document.getElementById("inptxt").addEventListener("keypress", function(e) {
+            if (e.key === "Enter") addTask();
+        });
+    </script>
+</body>
+</html>
